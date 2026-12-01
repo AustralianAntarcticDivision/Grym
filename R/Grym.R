@@ -442,7 +442,7 @@ projectC <- function(ws,MMs,Fs,fs,Catch,Nref,nref=1,Bref=NA,bref=nref,yield=2L,
 
   ## Function to calculate error in modelled yield
   err <- function(F) {
-    sum(project(ws,MMs,F*Fs,F*fs,Nref,nref,Bref,bref,yield=1)$Y) - Catch
+    sum(project(ws,MMs,F*Fs,F*fs,Nref,nref,Bref,bref,yield=1L)$Y) - Catch
   }
 
   if(Catch > 0) {
@@ -751,17 +751,17 @@ spawningB0S <- function(R,gs,ws,Ms,M,spawn,plus=FALSE) {
     bs <- trapzMeans(gs*pr$B[spawn,,drop=FALSE])
     S <- exp(-M*Msf)
     S <- cumprod(c(1,S[-length(Msf)],rep(if(plus) S[length(Msf)] else 0,ncol(R)-length(Msf))))
-    for(k in 1:nrow(R)) {
+    for(k in seq_len(nrow(R))) {
       ## Simulate random age structure
       N0 <- rev(R[k,])*S
       if(plus) N0[length(Msf)] <- sum(N0[length(Msf):length(N0)])
-      SB0[k] <- sum(N0[1:length(Msf)]*bs)
+      SB0[k] <- sum(N0[seq_len(length(Msf))]*bs)
     }
 
   } else {
     ## Varying M - simulate random age structure and project to compute
     ## spawning biomass
-    for(k in 1:nrow(R)) {
+    for(k in seq_len(nrow(R))) {
       N0 <- ageStructureS(R[k,],Msf,M[k,],plus=plus)
       pr <- project(ws,M[k,ncol(R)]*Ms,Nref=N0)
       SB0[k] <- sum(trapzMeans(gs*pr$B[spawn,,drop=FALSE]))
@@ -1387,8 +1387,8 @@ surveySurvival <- function(yr,cls,s1,s2,Ms,M,Fs=0,F=0,rcls=1) {
   } else {
 
     ryr <- yr-(cls-rcls)
-    if(length(M)==1) M <- rep.int(M,max(yr,ryr))
-    if(length(F)==1) F <- rep.int(F,max(yr,ryr))
+    if(length(M)==1L) M <- rep.int(M,max(yr,ryr))
+    if(length(F)==1L) F <- rep.int(F,max(yr,ryr))
 
     ## Cannot project outside the range of Ms, Fs
     S <- ifelse(pmin(yr,ryr) >= 1 & pmax(yr,ryr) <= min(length(F),length(M)),1,NA)
