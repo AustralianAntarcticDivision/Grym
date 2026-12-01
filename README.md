@@ -3,13 +3,10 @@
 
 # Grym
 
-An implementation of the generalized yield model (Constable and de la
-Mare, 1996) in R. This implementation is still considered a work in
-progress up until it has been endorced by the Scientific Committee.
 
-Once accepted by CCAMLR the accepted version of the Grym Packahosted as
-a fork on the CCAMLR github account.  
-ge will be \#\# Installing
+An implementation of the generalized yield model (Constable and de la Mare, 1996) in R. 
+
+## Installing
 
 The package is easily installed from GitHub, using the remotes package.
 
