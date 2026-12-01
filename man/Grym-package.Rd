@@ -13,6 +13,7 @@ Grym is an R implementation of the Generalized Yield Model (GYM), a flexible mod
 
 Authors:
 \itemize{
+  \item Dale Maschette \email{Dale.Maschette@utas.edu.au}
   \item Simon Wotherspoon \email{Simon.Wotherspoon@utas.edu.au}
 }
 

@@ -11,7 +11,6 @@ Description: Grym is an R implementation of the Generalized Yield Model (GYM),
 License: GPL (>= 2)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Date: 2023-06-15
 Suggests: 
     knitr,
@@ -19,3 +18,4 @@ Suggests:
     dplyr,
     ggplot2
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
