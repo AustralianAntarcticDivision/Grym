@@ -5,9 +5,11 @@ export(ageStructureD)
 export(ageStructureS)
 export(check_dates)
 export(ctrapz)
+export(doubleNormalSelectivity)
 export(exploitableStock)
 export(final)
 export(initial)
+export(logisticOgive)
 export(meanStock)
 export(powerLW)
 export(powerWL)
@@ -54,17 +56,21 @@ export(vonBertalanffyLA)
 export(vonBertalanffyRAL)
 export(vonBertalanffyRLA)
 export(vulnerableStock)
-importFrom(stats,median)
-importFrom(stats,punif)
-importFrom(stats,qbeta)
-importFrom(stats,qgamma)
-importFrom(stats,qlnorm)
-importFrom(stats,rbeta)
-importFrom(stats,rbinom)
-importFrom(stats,rchisq)
-importFrom(stats,rgamma)
-importFrom(stats,rlnorm)
-importFrom(stats,rnorm)
-importFrom(stats,sd)
-importFrom(stats,uniroot)
-importFrom(stats,var)
+importFrom(stats,
+  median,
+  plogis,
+  punif,
+  qbeta,
+  qgamma,
+  qlnorm,
+  qlogis,
+  rbeta,
+  rbinom,
+  rchisq,
+  rgamma,
+  rlnorm,
+  rnorm,
+  sd,
+  uniroot,
+  var
+)

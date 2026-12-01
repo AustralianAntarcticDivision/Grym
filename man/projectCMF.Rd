@@ -117,7 +117,8 @@ Ffs <- scale3(fs,F,sum=FALSE)
 pr <- projectMF(ws=ws, MMs=M*Ms, FFs=FFs, Ffs=Ffs, Nref=N0, yield=1)
 pr$Y
 
-pr <- projectCMF(ws=ws, MMs=M*Ms, Fs=Fs, fs=fs,Catch = c(0.1439802,0.1371437), Nref=N0, yield=1,Fmax=5,tol=1.0E-6)
+pr <- projectCMF(ws=ws, MMs=M*Ms, Fs=Fs, fs=fs, Catch = c(0.1439802,0.1371437), 
+                 Nref=N0, yield=1,Fmax=5,tol=1.0E-6)
 colSums(pr$Y)
 pr$F
 }
